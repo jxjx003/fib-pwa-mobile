@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="斐波那契计算器" />
+    <title>斐波那契回撤价位计算器</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <style>
+      :root {
+        --bg: #0b1020;
+        --card: #111830;
+        --text: #eef2ff;
+        --sub: #b8c1e2;
+        --line: #273257;
+        --accent: #3b82f6;
+        --accent2: #1d4ed8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(180deg, #0b1020, #090d1a);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      label { color: var(--sub); font-size: 14px; }
+      input, select, button {
+        width: 100%;
+        min-height: 46px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #0e1530;
+        color: var(--text);
+        padding: 10px 12px;
+        font-size: 18px;
+      }
+      .btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      button {
+        border: none;
+        background: var(--accent);
+        font-weight: 600;
+      }
+      button.secondary { background: #334155; }
+      button:active { background: var(--accent2); }
+      .meta { color: var(--sub); font-size: 14px; margin-top: 8px; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: 18px;
+      }
+      th, td {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 6px;
+        text-align: center;
+      }
+      th { color: #c7d2fe; font-size: 16px; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>斐波那契回撤价位计算器</h1>
+        <div class="grid">
+          <div>
+            <label for="high">高价</label>
+            <input id="high" inputmode="decimal" placeholder="例如 120" />
+          </div>
+          <div>
+            <label for="low">低价</label>
+            <input id="low" inputmode="decimal" placeholder="例如 100" />
+          </div>
+          <div>
+            <label for="direction">方向</label>
+            <select id="direction">
+              <option value="up">上涨</option>
+              <option value="down">下跌</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcType">计算类型</label>
+            <select id="calcType">
+              <option value="retracement">回撤</option>
+              <option value="extension">扩展</option>
+            </select>
+          </div>
+        </div>
+        <div class="btns">
+          <button id="calcBtn">计算</button>
+          <button id="clearBtn" class="secondary">清空</button>
+        </div>
+        <div class="meta" id="desc"></div>
+      </section>
+
+      <section class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>比例</th>
+              <th>价位</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
