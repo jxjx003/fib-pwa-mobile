@@ -1,5 +1,5 @@
 const RETRACEMENT = [0.236, 0.382, 0.5, 0.618, 0.786];
-const EXTENSION = [1.236, 1.382, 1.5, 1.618, 1.786];
+const EXTENSION_FACTOR = [0.236, 0.382, 0.5, 0.618, 0.786];
 
 const highEl = document.getElementById('high');
 const lowEl = document.getElementById('low');
@@ -19,8 +19,8 @@ function getDescription(direction, calcType) {
       : '回撤：下跌时，从低点向上反弹潜在价位';
   }
   return direction === 'up'
-    ? '扩展：上涨时，向上延展目标价位'
-    : '扩展：下跌时，向下延展目标价位';
+    ? '扩展：上涨时，从高点向上延展目标价位'
+    : '扩展：下跌时，从低点向下延展目标价位';
 }
 
 function calculate(high, low, direction, calcType) {
@@ -29,16 +29,19 @@ function calculate(high, low, direction, calcType) {
   }
 
   const diff = high - low;
-  const levels = calcType === 'retracement' ? RETRACEMENT : EXTENSION;
+  const levels = calcType === 'retracement' ? RETRACEMENT : EXTENSION_FACTOR;
 
   return levels.map((level) => {
     let price;
+    let displayLevel;
     if (calcType === 'retracement') {
       price = direction === 'up' ? high - diff * level : low + diff * level;
+      displayLevel = level;
     } else {
-      price = direction === 'up' ? low + diff * level : high - diff * level;
+      price = direction === 'up' ? high + diff * level : low - diff * level;
+      displayLevel = 1 + level;
     }
-    return { level, price };
+    return { level: displayLevel, price };
   });
 }
 
